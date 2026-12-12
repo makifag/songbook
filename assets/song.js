@@ -198,12 +198,17 @@
       tv.moveCursor(r.beat, frac, api.playerState === 1);
     });
     loadFn(api);
-    var play = $("#play");
+    // «Играть» и «Стоп» — плавающей парой в правом нижнем углу (наверху их нет)
+    var fab = document.createElement("div"), play = $("#play"), stop = $("#stop");
+    fab.className = "fab";
+    stop.textContent = "■"; stop.title = "Стоп"; stop.setAttribute("aria-label", "Стоп");
+    fab.appendChild(stop); fab.appendChild(play);
+    document.body.appendChild(fab);
     api.soundFontLoad.on(function (e) { play.textContent = "Звук " + Math.round((e.loaded / e.total) * 100) + "%"; });
-    api.playerReady.on(function () { play.disabled = false; $("#stop").disabled = false; play.textContent = "▶ Играть"; });
+    api.playerReady.on(function () { play.disabled = false; stop.disabled = false; play.textContent = "▶ Играть"; });
     api.playerStateChanged.on(function (e) { play.textContent = e.state === 1 ? "❚❚ Пауза" : "▶ Играть"; });
     play.onclick = function () { api.playPause(); };
-    $("#stop").onclick = function () { api.stop(); };
+    stop.onclick = function () { api.stop(); };
     $("#speed").oninput = function (e) { api.playbackSpeed = e.target.value / 100; $("#speedv").textContent = e.target.value + "%"; };
     $("#metro").onchange = function (e) { api.metronomeVolume = e.target.checked ? 1 : 0; };
     $("#loopc").onchange = function (e) { api.isLooping = e.target.checked; };

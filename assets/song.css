@@ -164,8 +164,11 @@ details .n { color: var(--muted); font-weight: 400; }
 .keyline { margin-top: 2rem; text-align: right; }
 .keyline .linkish { color: var(--muted); }
 
-/* «Играть» — плавающая кнопка в правом нижнем углу (страницы с табом) */
-body.wide .controls #play { position: fixed; z-index: 20; right: calc(16px + env(safe-area-inset-right, 0px));
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px)); min-width: 0; padding: .9rem 1.2rem; border-radius: 999px;
-  font-size: .9rem; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+/* «Играть» и «Стоп» — плавающая пара в правом нижнем углу (страницы с табом) */
+.fab { position: fixed; z-index: 20; right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: .5rem; }
+.fab button { border: 0; cursor: pointer; font: 500 .9rem/1 var(--f-mono); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.fab button:disabled { opacity: .55; cursor: progress; }
+.fab #play { background: var(--accent); color: var(--bg); padding: .9rem 1.2rem; border-radius: 999px; }
+.fab #stop { background: var(--chip); color: var(--ink); width: 2.9rem; height: 2.9rem; border-radius: 999px; font-size: .8rem; }
 body.wide .wrap { padding-bottom: 6rem; }
